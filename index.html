@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Midnight Magic | 2027</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--pink:#ff4eb7;--purple:#a64dff;--gold:#ffd58b}
+body{
+ color:#fff;background:#080510;font-family:Poppins,sans-serif;
+ min-height:100vh;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-3;
+ background:
+ radial-gradient(ellipse at 15% 15%,#70145d66,transparent 38%),
+ radial-gradient(ellipse at 85% 65%,#4a168666,transparent 40%),
+ linear-gradient(135deg,#080510,#190a29,#090512);
+}
+#stars{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.star{position:absolute;border-radius:50%;background:white;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.1;transform:scale(.3)}}
+#fireworks{position:fixed;inset:0;z-index:10;pointer-events:none}
+.scene{
+ display:none;min-height:100vh;padding:45px 18px 110px;
+ align-items:center;justify-content:center;text-align:center;
+ position:relative;isolation:isolate;
+}
+.scene.active{display:flex;animation:fade .7s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.content{width:100%;max-width:760px;margin:auto}
+.eyebrow{font-size:10px;letter-spacing:4px;color:#f6a8e2;margin-bottom:18px}
+h1{
+ font-family:"Playfair Display",serif;
+ font-size:clamp(36px,8vw,72px);line-height:1.15;
+ background:linear-gradient(110deg,#fff,#ff8bcb,#d6a0ff,#ffe2a9);
+ background-size:250%;color:transparent;
+ -webkit-background-clip:text;background-clip:text;
+ animation:shine 5s linear infinite;
+ text-shadow:0 0 30px #ff4eb722;
+}
+@keyframes shine{to{background-position:250%}}
+.script{font-family:"Great Vibes",cursive;font-size:clamp(38px,9vw,70px);color:#ff9bd5;margin:12px 0;text-shadow:0 0 22px #ff3fa8}
+p{font-size:13px;line-height:1.9;color:#e1d0e9}
+.divider{height:1px;width:120px;margin:22px auto;background:linear-gradient(90deg,transparent,#ff80d0,transparent)}
+.glass{
+ background:linear-gradient(135deg,#ffffff14,#ffffff05);
+ border:1px solid #ffffff25;border-radius:22px;
+ padding:26px;margin:22px auto;
+ box-shadow:0 15px 45px #0006,0 0 25px #ba43b51b;
+ backdrop-filter:blur(12px);
+}
+.btn{
+ display:inline-block;border:1px solid #ff8ed0;
+ background:linear-gradient(110deg,#8d35bd,#e83c99);
+ color:white;border-radius:40px;padding:13px 23px;
+ font:500 11px Poppins;letter-spacing:1px;
+ cursor:pointer;margin:8px;box-shadow:0 5px 25px #e83c9950;
+ transition:.25s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px #e83c9988}
+.btn.alt{background:#ffffff0c;border-color:#b77bdb}
+.heart{color:#ff70c4;animation:beat 1.2s infinite;display:inline-block}
+@keyframes beat{50%{transform:scale(1.2)}}
+.sceneNo{font-size:10px;letter-spacing:3px;color:#b99acb;margin-bottom:22px}
+.bigyear{
+ font-size:clamp(90px,23vw,170px);line-height:1;
+ font-weight:700;letter-spacing:-7px;
+ color:transparent;-webkit-text-stroke:1px #ff9bd5;
+ text-shadow:0 0 40px #ff3fa866;
+}
+.nav{
+ position:fixed;z-index:8;bottom:13px;left:50%;transform:translateX(-50%);
+ display:flex;align-items:center;gap:8px;padding:8px 10px;
+ background:#170d25eF;border:1px solid #ffffff24;border-radius:40px;
+ backdrop-filter:blur(15px);white-space:nowrap;
+}
+.nav button{border:0;background:#ffffff12;color:white;border-radius:25px;padding:10px 14px;font:11px Poppins;cursor:pointer}
+.nav span{font-size:10px;color:#e8c9f5;min-width:45px}
+#lock{
+ position:fixed;inset:0;z-index:20;display:flex;align-items:center;
+ justify-content:center;text-align:center;padding:20px;
+ background:linear-gradient(#080510eF,#100719F2),radial-gradient(#a32a8b,#080510);
+}
+.lockcard{width:100%;max-width:570px}
+.countdown{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:27px 0}
+.unit{min-width:65px;padding:13px 8px;border:1px solid #ffffff30;background:#ffffff0b;border-radius:13px}
+.unit b{display:block;color:#ff9dd7;font-size:27px}
+.unit small{font-size:8px;letter-spacing:1px;color:#cbb2d9}
+#musicStatus{font-size:10px;color:#d9b9e7;margin-top:8px}
+#celebration{
+ display:none;position:fixed;inset:0;z-index:30;
+ align-items:center;justify-content:center;text-align:center;
+ background:#090510e8;padding:20px;
+}
+#celebration h1{font-size:clamp(42px,11vw,85px)}
+#celebration .bigyear{font-size:clamp(100px,25vw,190px)}
+.memories{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.memory{
+ border:1px solid #e98bc766;background:#ffffff0b;border-radius:15px;
+ padding:18px 10px;box-shadow:0 0 20px #e83c991c;
+}
+.memory .symbol{font-size:26px;color:#ff85cf;display:block;margin-bottom:8px}
+.memory p{font-size:11px}
+.gift{
+ position:relative;width:145px;height:115px;margin:45px auto 35px;
+ background:linear-gradient(135deg,#ff4ea9,#a43bd5);
+ border-radius:7px;box-shadow:0 0 35px #f34ba966;
+ cursor:pointer;transition:.3s;
+}
+.gift:before{content:"";position:absolute;left:60px;top:0;width:24px;height:100%;background:#ffe4a6}
+.gift:after{content:"";position:absolute;left:0;top:38px;width:100%;height:22px;background:#ffe4a6}
+.gift .lid{
+ position:absolute;left:-8px;top:-18px;width:161px;height:25px;
+ border-radius:5px;background:#e943a7;z-index:2;
+}
+.gift .bow{position:absolute;left:47px;top:-48px;width:50px;height:38px;border:9px solid #ffe4a6;border-radius:50%;z-index:3}
+.letter{
+ text-align:left;line-height:2;font-size:13px;color:#f6e7f7;
+ background:linear-gradient(135deg,#f5d4e5,#fbe7ed);
+ color:#522d4d;border-radius:12px;padding:22px;
+ box-shadow:0 10px 30px #0005;
+}
+.letter .signature{text-align:right;font-family:"Great Vibes";font-size:32px;color:#a52d78}
+#giftMessage{display:none}
+@media(max-width:420px){
+ .glass{padding:20px 15px}
+ .memory{padding:13px 7px}
+ .nav button{padding:9px 11px}
+}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<canvas id="fireworks"></canvas>
+
+<!-- COUNTDOWN LOCK -->
+<div id="lock">
+ <div class="lockcard">
+  <div class="eyebrow">✦ OUR MIDNIGHT MAGIC ✦</div>
+  <div class="script">For Olivia <span class="heart">♥</span></div>
+  <h1>Something Magical Is Coming</h1>
+  <div class="divider"></div>
+  <p>Our New Year surprise is waiting for the perfect moment...</p>
+  <div class="countdown">
+   <div class="unit"><b id="days">00</b><small>DAYS</small></div>
+   <div class="unit"><b id="hours">00</b><small>HOURS</small></div>
+   <div class="unit"><b id="mins">00</b><small>MINUTES</small></div>
+   <div class="unit"><b id="secs">00</b><small>SECONDS</small></div>
+  </div>
+  <p style="font-size:10px;letter-spacing:2px;color:#ffb5df">01 JANUARY 2027 • 12:00 AM • PAKISTAN</p>
+  <button class="btn" onclick="toggleMusic()">♫ START MUSIC</button>
+  <div id="musicStatus">Tap to start your song.</div>
+ </div>
+</div>
+
+<!-- MIDNIGHT -->
+<div id="celebration">
+ <div>
+  <div class="eyebrow">✦ THE WAIT IS OVER ✦</div>
+  <div class="script">The wait is over...</div>
+  <h1>HAPPY NEW YEAR</h1>
+  <div class="bigyear">2027</div>
+  <div class="script">Olivia ♥</div>
+  <p>A new year. A beautiful new chapter.</p>
+ </div>
+</div>
+
+<!-- PAGE 1 -->
+<section class="scene active">
+ <div class="content">
+  <div class="sceneNo">01 / 08 • THE BEGINNING</div>
+  <div class="eyebrow">✦ WELCOME TO OUR MIDNIGHT MAGIC ✦</div>
+  <h1>Welcome to<br>Our Midnight Magic</h1>
+  <div class="bigyear">2027<span class="heart">♥</span></div>
+  <div class="script">Olivia</div>
+  <div class="divider"></div>
+  <p>May this year bring endless reasons to smile, beautiful memories and happiness.</p>
+  <button class="btn" onclick="go(1)">ENTER OUR WORLD →</button>
+ </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="scene">
+ <div class="content">
+  <div class="sceneNo">02 / 08 • A LITTLE MESSAGE</div>
+  <div class="eyebrow">✦ LITTLE MOMENTS, BIG MEMORIES ✦</div>
+  <h1>Dear Olivia <span class="heart">♥</span></h1>
+  <div class="glass">
+   <div class="script">Every memory has its own magic.</div>
+   <p>Some moments become unforgettable, some smiles stay in our hearts, and some people make ordinary days feel special.</p>
+   <div class="divider"></div>
+   <p>Thank you for being a part of my story. May 2027 bring us beautiful new memories.</p>
+  </div>
+  <div style="font-size:35px;color:#ff86cd">♥ ✦ ♥</div>
+  <button class="btn" onclick="go(2)">NEXT →</button>
+ </div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="scene">
+ <div class="content">
+  <div class="sceneNo">03 / 08 • OUR WISHES</div>
+  <div class="eyebrow">✦ A NEW BEGINNING ✦</div>
+  <h1>365 New Chances</h1>
+  <div class="script">A year full of possibilities</div>
+  <p>May your days be brighter, your dreams bigger and your heart always happy.</p>
+  <div class="memories">
+   <div class="memory"><span class="symbol">♔</span><p>Happiness</p></div>
+   <div class="memory"><span class="symbol">✧</span><p>Success</p></div>
+   <div class="memory"><span class="symbol">☾</span><p>Peace</p></div>
+   <div class="memory"><span class="symbol">♡</span><p>Lovely Memories</p></div>
+  </div>
+  <button class="btn" onclick="go(3)">CONTINUE →</button>
+ </div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="scene">
+ <div class="content">
+  <div class="sceneNo">04 / 08 • LET'S CELEBRATE</div>
+  <div class="eyebrow">✦ A SKY FULL OF MAGIC ✦</div>
+  <h1>Make A Wish</h1>
+  <div class="script">One wish, a thousand stars.</div>
+  <div class="glass">
+   <p>Close your eyes and make a wish for this new year...</p>
+   <div class="divider"></div>
+   <p>May every beautiful dream find its way to you.</p>
+  </div>
+  <button class="btn" onclick="manualFireworks()">LIGHT UP THE SKY 🎆</button>
+  <button class="btn alt" onclick="go(4)">NEXT →</button>
+ </div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="scene">
+ <div class="content">
+  <div class="sceneNo">05 / 08 • A LITTLE SURPRISE</div>
+  <div class="eyebrow">✦ A SPECIAL GIFT ✦</div>
+  <h1>For You <span class="heart">♥</span></h1>
+  <p>Tap the gift and discover what's inside...</p>
+  <div class="gift" onclick="openGift()">
+   <div class="lid"></div><div class="bow"></div>
+  </div>
+  <div id="giftMessage" class="glass">
+   <div class="script">A little surprise!</div>
+   <p>May your new year be wrapped in happiness, filled with love and decorated with countless smiles. ♥</p>
+  </div>
+  <button class="btn" onclick="go(5)">NEXT →</button>
+ </div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="scene">
+ <div class="content">
+  <div class="sceneNo">06 / 08 • FROM THE HEART</div>
+  <div class="eyebrow">✦ WORDS FOR YOU ✦</div>
+  <h1>A Letter</h1>
+  <div class="script">Dear Olivia,</div>
+  <div class="glass">
+   <div class="letter">
+    Dear Olivia,<br><br>
+    As we welcome 2027, I just want to wish you a year filled with happiness, peace and beautiful memories.<br><br>
+    May all your dreams come true and your smile never fade.<br><br>
+    Thank you for being so special to me. Here's to a fresh year and lovely new memories.<br><br>
+    Happy New Year! ♥
+    <div class="signature">Ahad ♥</div>
+   </div>
+  </div>
+  <button class="btn" onclick="go(6)">NEXT →</button>
+ </div>
+</section>
+
+<!-- PAGE 7 -->
+<section class="scene">
+ <div class="content">
+  <div class="sceneNo">07 / 08 • THE PROMISE</div>
+  <div class="eyebrow">✦ FOUR LITTLE WISHES ✦</div>
+  <h1>My Four Wishes</h1>
+  <div class="memories">
+   <div class="memory"><span class="symbol">♡</span><p>Endless Happiness</p></div>
+   <div class="memory"><span class="symbol">✧</span><p>Beautiful Success</p></div>
+   <div class="memory"><span class="symbol">☾</span><p>Peace & Comfort</p></div>
+   <div class="memory"><span class="symbol">✿</span><p>Lovely Memories</p></div>
+  </div>
+  <div class="glass">
+   <p>May all four wishes become a beautiful part of your 2027.</p>
+  </div>
+  <button class="btn" onclick="go(7)">FINAL SURPRISE →</button>
+ </div>
+</section>
+
+<!-- PAGE 8 -->
+<section class="scene">
+ <div class="content">
+  <div class="sceneNo">08 / 08 • A BEAUTIFUL BEGINNING</div>
+  <div class="eyebrow">✦ OUR FINAL MOMENT ✦</div>
+  <h1>Happy New Year</h1>
+  <div class="bigyear">2027</div>
+  <div class="script">Olivia <span class="heart">♥</span></div>
+  <div class="divider"></div>
+  <div class="glass">
+   <p>May this year be as beautiful as your dreams, as bright as the stars and as magical as tonight.</p>
+   <div class="script">Keep Shining!</div>
+   <p>Made with love for Olivia ♥</p>
+  </div>
+  <button class="btn" onclick="manualFireworks()">CELEBRATE AGAIN 🎆</button>
+  <button class="btn alt" onclick="go(0)">↻ REPLAY</button>
+ </div>
+</section>
+
+<div class="nav">
+ <button onclick="go(current-1)">‹ BACK</button>
+ <span id="pageNo">01 / 08</span>
+ <button onclick="go(current+1)">NEXT ›</button>
+</div>
+
+<audio id="music" loop preload="auto">
+ <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const scenes=[...document.querySelectorAll(".scene")];
+let current=0,unlocked=false,clock=null,musicPlaying=false;
+
+function go(n){
+ if(!unlocked)return;
+ if(n<0)n=7;
+ if(n>7)n=0;
+ scenes[current].classList.remove("active");
+ current=n;
+ scenes[current].classList.add("active");
+ document.getElementById("pageNo").textContent=
+ String(current+1).padStart(2,"0")+" / 08";
+}
+function toggleMusic(){
+ const a=document.getElementById("music");
+ if(musicPlaying){
+  a.pause();musicPlaying=false;
+  document.getElementById("musicStatus").textContent="Music paused";
+ }else{
+  a.play().then(()=>{
+   musicPlaying=true;
+   document.getElementById("musicStatus").textContent="♫ Music is playing";
+  }).catch(()=>{
+   document.getElementById("musicStatus").textContent="Check that song.mp3 is uploaded beside index.html.";
+  });
+ }
+}
+function openGift(){
+ document.getElementById("giftMessage").style.display="block";
+}
+
+/* MIDNIGHT TIMER: PAKISTAN TIME */
+const target=new Date("2027-01-01T00:00:00+05:00").getTime();
+function updateCountdown(){
+ const diff=target-Date.now();
+ if(diff<=0){unlock();return;}
+ document.getElementById("days").textContent=String(Math.floor(diff/86400000)).padStart(2,"0");
+ document.getElementById("hours").textContent=String(Math.floor(diff/3600000)%24).padStart(2,"0");
+ document.getElementById("mins").textContent=String(Math.floor(diff/60000)%60).padStart(2,"0");
+ document.getElementById("secs").textContent=String(Math.floor(diff/1000)%60).padStart(2,"0");
+}
+function unlock(){
+ if(unlocked)return;
+ unlocked=true;
+ if(clock)clearInterval(clock);
+ document.getElementById("lock").style.display="none";
+ document.getElementById("celebration").style.display="flex";
+ startFireworks(13000);
+ setTimeout(()=>{
+  document.getElementById("celebration").style.display="none";
+  go(0);
+  startFireworks(9000);
+ },5500);
+}
+clock=setInterval(updateCountdown,250);
+updateCountdown();
+
+/* STARS */
+const starBox=document.getElementById("stars");
+for(let i=0;i<120;i++){
+ const s=document.createElement("i");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ const z=1+Math.random()*2.5;
+ s.style.width=z+"px";s.style.height=z+"px";
+ s.style.animationDelay=Math.random()*3+"s";
+ starBox.appendChild(s);
+}
+
+/* FIREWORKS */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+let W=0,H=0,rockets=[],particles=[];
+const colors=["#ff4eb7","#c47aff","#ffd166","#fff","#ff8acb","#a855f7","#ffb5d9","#8cecff"];
+function resize(){
+ W=canvas.width=window.innerWidth;
+ H=canvas.height=window.innerHeight;
+}
+window.addEventListener("resize",resize);resize();
+
+function launch(){
+ const tx= W*.08+Math.random()*W*.84;
+ const ty= H*.10+Math.random()*H*.48;
+ rockets.push({
+  x:Math.random()*W,y:H+5,tx,ty,
+  color:colors[Math.floor(Math.random()*colors.length)],
+  speed:5+Math.random()*3
+ });
+}
+function burst(x,y,color){
+ const heart=Math.random()<.55;
+ const count=heart?90:75+Math.floor(Math.random()*45);
+ for(let i=0;i<count;i++){
+  const a=Math.PI*2*i/count;
+  let dx=Math.cos(a),dy=Math.sin(a);
+  if(heart){
+   dx=16*Math.pow(Math.sin(a),3)/16;
+   dy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16;
+  }
+  const speed=2+Math.random()*5;
+  particles.push({
+   x,y,vx:dx*speed,vy:dy*speed,
+   life:75+Math.random()*35,max:110,
+   color:Math.random()<.2?"#fff":color,
+   size:1.5+Math.random()*2.5
+  });
+ }
+}
+function frame(){
+ ctx.clearRect(0,0,W,H);
+ if(unlocked&&Math.random()<.17)launch();
+ for(let i=rockets.length-1;i>=0;i--){
+  const r=rockets[i],dx=r.tx-r.x,dy=r.ty-r.y;
+  const d=Math.hypot(dx,dy)||1;
+  r.x+=dx/d*r.speed;r.y+=dy/d*r.speed;
+  ctx.beginPath();ctx.arc(r.x,r.y,3,0,Math.PI*2);
+  ctx.fillStyle=r.color;ctx.fill();
+  if(d<r.speed+3){
+   burst(r.x,r.y,r.color);rockets.splice(i,1);
+  }
+ }
+ for(let i=particles.length-1;i>=0;i--){
+  const p=particles[i];
+  p.x+=p.vx;p.y+=p.vy;p.vy+=.035;
+  p.vx*=.985;p.vy*=.985;p.life--;
+  ctx.globalAlpha=Math.max(0,p.life/p.max);
+  ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+  ctx.fillStyle=p.color;ctx.fill();
+  if(p.life<=0)particles.splice(i,1);
+ }
+ ctx.globalAlpha=1;
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+function startFireworks(duration){
+ const end=Date.now()+duration;
+ for(let i=0;i<18;i++)setTimeout(launch,i*130);
+ const timer=setInterval(()=>{
+  for(let i=0;i<4;i++)launch();
+  if(Date.now()>end)clearInterval(timer);
+ },220);
+}
+function manualFireworks(){
+ startFireworks(7000);
+ for(let i=0;i<10;i++){
+  setTimeout(()=>{
+   burst(Math.random()*W,Math.random()*H*.65,
+   colors[Math.floor(Math.random()*colors.length)]);
+  },i*180);
+ }
+}
+</script>
+</body>
+</html>
